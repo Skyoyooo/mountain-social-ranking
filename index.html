@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>山迹榜 | 爬山统计与社交动态</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">山</span>
+          <div>
+            <strong>山迹榜</strong>
+            <span>Climb Log Social</span>
+          </div>
+        </div>
+        <nav aria-label="主导航">
+          <a href="#dashboard" class="active">总览</a>
+          <a href="#leaderboard">排行榜</a>
+          <a href="#feed">山友圈</a>
+          <a href="#profile">我的类型</a>
+        </nav>
+      </aside>
+
+      <main>
+        <section class="topbar" id="dashboard">
+          <div>
+            <p class="eyebrow">统计每一座抵达的山</p>
+            <h1>记录爬过的山，生成个人排行，也能分享山路上的瞬间。</h1>
+          </div>
+          <button class="primary-action" id="quickPostBtn" type="button">发布动态</button>
+        </section>
+
+        <section class="stats-grid" aria-label="平台统计">
+          <article class="metric">
+            <span>已登记山峰</span>
+            <strong id="totalMountains">0</strong>
+          </article>
+          <article class="metric">
+            <span>累计登顶次数</span>
+            <strong id="totalClimbs">0</strong>
+          </article>
+          <article class="metric">
+            <span>参与山友</span>
+            <strong id="totalPeople">0</strong>
+          </article>
+          <article class="metric">
+            <span>最高海拔</span>
+            <strong id="highestPeak">0m</strong>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div class="panel climb-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Add Mountain</p>
+                <h2>登记爬山记录</h2>
+              </div>
+            </div>
+            <form id="climbForm" class="form-grid">
+              <label>
+                山名
+                <input id="mountainName" name="mountainName" placeholder="例如：泰山" required />
+              </label>
+              <label>
+                山友
+                <input id="climberName" name="climberName" placeholder="例如：小尧" required />
+              </label>
+              <label>
+                类型
+                <select id="mountainType" name="mountainType">
+                  <option value="名山">名山</option>
+                  <option value="雪山">雪山</option>
+                  <option value="徒步线">徒步线</option>
+                  <option value="城市山">城市山</option>
+                  <option value="野山">野山</option>
+                </select>
+              </label>
+              <label>
+                海拔
+                <input id="elevation" name="elevation" type="number" min="1" placeholder="1545" required />
+              </label>
+              <label class="wide">
+                城市/区域
+                <input id="location" name="location" placeholder="山东泰安" required />
+              </label>
+              <button class="submit-btn wide" type="submit">添加到统计</button>
+            </form>
+          </div>
+
+          <div class="panel" id="leaderboard">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Leaderboard</p>
+                <h2>个人排行榜</h2>
+              </div>
+            </div>
+            <div id="leaderboardList" class="leaderboard-list"></div>
+          </div>
+        </section>
+
+        <section class="workspace lower">
+          <div class="panel" id="profile">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Personal Types</p>
+                <h2>个人爬过山的数量类型</h2>
+              </div>
+              <select id="profileSelect" aria-label="选择山友"></select>
+            </div>
+            <div id="typeBreakdown" class="type-breakdown"></div>
+          </div>
+
+          <div class="panel mountain-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Mountain Names</p>
+                <h2>山峰名称统计</h2>
+              </div>
+            </div>
+            <div id="mountainList" class="mountain-list"></div>
+          </div>
+        </section>
+
+        <section class="feed-shell" id="feed">
+          <div class="panel post-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Moments</p>
+                <h2>山友圈发布</h2>
+              </div>
+            </div>
+            <form id="postForm" class="post-form">
+              <input id="postAuthor" placeholder="昵称" required />
+              <textarea id="postText" rows="4" placeholder="分享今天的山路、天气、路线或心情" required></textarea>
+              <div class="media-row">
+                <label>
+                  图片
+                  <input id="postImage" type="url" placeholder="图片 URL" />
+                </label>
+                <label>
+                  视频
+                  <input id="postVideo" type="url" placeholder="视频 URL" />
+                </label>
+              </div>
+              <button class="submit-btn" type="submit">发布到山友圈</button>
+            </form>
+          </div>
+
+          <div id="feedList" class="feed-list" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

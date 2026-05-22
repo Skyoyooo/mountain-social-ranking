@@ -1,0 +1,16 @@
+{
+  "name": "mountain-social-ranking",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  },
+  "description": "A static web app for mountain climb statistics, personal rankings, and social posts.",
+  "keywords": [
+    "mountain",
+    "leaderboard",
+    "social",
+    "vercel"
+  ]
+}
